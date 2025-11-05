@@ -1,0 +1,66 @@
+import React, { useState, useEffect } from "react";
+import "./Navbar.css";
+
+export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState("dark");
+  const [scrolled, setScrolled] = useState(false);
+
+  // Apply theme to <body>
+  useEffect(() => {
+    document.body.setAttribute("data-theme", theme);
+  }, [theme]);
+
+  // Detect scroll for fade effect
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 50) setScrolled(true);
+      else setScrolled(false);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Smooth scroll to section
+  const handleScrollTo = (id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+      setMenuOpen(false);
+    }
+  };
+
+  return (
+    <nav className={`navbar ${scrolled ? "scrolled" : ""}`}>
+      {/* Logo */}
+      <div className="logo">Aniya Jain</div>
+
+      {/* Nav Links */}
+      <div className={`nav-links ${menuOpen ? "open" : ""}`}>
+        <a onClick={() => handleScrollTo("home")}>Home</a>
+        <a onClick={() => handleScrollTo("about")}>About</a>
+        <a onClick={() => handleScrollTo("projects")}>Projects</a>
+        <a onClick={() => handleScrollTo("skills")}>Skills</a>
+        <a onClick={() => handleScrollTo("contact")}>Contact</a>
+      </div>
+
+      {/* Theme Toggle */}
+      <button
+        className="theme-toggle"
+        onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      >
+        {theme === "dark" ? "🌞" : "🌙"}
+      </button>
+
+      {/* Mobile Menu Toggle */}
+      <div
+        className={`menu-toggle ${menuOpen ? "active" : ""}`}
+        onClick={() => setMenuOpen(!menuOpen)}
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  );
+}

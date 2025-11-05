@@ -1,0 +1,104 @@
+/* ===== Global Styles ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #0f172a; /* dark theme default */
+  color: white;               /* dark theme text */
+  transition: background 0.3s, color 0.3s;
+  overflow-x: hidden;         /* prevent horizontal scroll */
+}
+
+body[data-theme="light"] {
+  background-color: #f8fafc; /* light theme */
+  color: #0f172a;
+}
+
+/* ===== Root Container ===== */
+#root {
+  width: 100%;       /* full width */
+  margin: 0 auto;
+  padding: 0;        /* remove extra padding */
+}
+
+/* ===== Sections ===== */
+section {
+  width: 100%;             /* full width */
+  max-width: 1200px;       /* content width */
+  margin: 0 auto;          /* center horizontally */
+  padding: 5rem 2rem;      /* spacing around content */
+  color: inherit;          
+  background: inherit;     
+  transition: background 0.3s, color 0.3s;
+  scroll-margin-top: 80px; /* navbar offset for scrollIntoView */
+}
+
+/* ===== Links ===== */
+a {
+  color: #60a5fa;             /* default link color */
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+body[data-theme="light"] a {
+  color: #2563eb;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  padding: 0.6rem 1.2rem;
+  border-radius: 5px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.btn.primary {
+  background-color: #60a5fa;
+  color: white;
+  border-color: #60a5fa;
+}
+
+.btn.secondary {
+  background-color: transparent;
+  color: #60a5fa;
+  border-color: #60a5fa;
+}
+
+body[data-theme="light"] .btn.primary {
+  background-color: #2563eb;
+  border-color: #2563eb;
+}
+
+body[data-theme="light"] .btn.secondary {
+  color: #2563eb;
+  border-color: #2563eb;
+}
+
+/* ===== Typography ===== */
+h1, h2, h3, h4, h5, h6 {
+  color: inherit;
+}
+
+p {
+  color: inherit;
+  line-height: 1.6;
+}
+
+/* ===== Images ===== */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ===== Utility Classes ===== */
+.text-center {
+  text-align: center;
+}
+
+
