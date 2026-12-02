@@ -12,7 +12,7 @@ export default function Projects() {
     {
       title: "IMD Gridded Climate Dashboard",
       desc: "Built a React + Flask dashboard for visualizing rainfall and temperature trends across 7000+ Indian subdistricts. Added support for shapefile overlays, raster clipping, and export formats (PNG, PDF, GeoTIFF).",
-      link: "https://github.com/aniya-jain/imd-dashboard",
+      link: "https://github.com/Aniyajain/IMD-Gridded-Dashboard",
       demo: "#"
     }
   ];
