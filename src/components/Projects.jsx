@@ -7,7 +7,7 @@ export default function Projects() {
       title: "Portfolio Website",
       desc: "Developed a fully responsive personal portfolio using React, HTML, CSS, and JavaScript — viewed by 500+ users, showcasing 6+ projects, resume, and skills. Integrated Email.js for contact delivery with 100% success rate.",
       link: "https://github.com/aniya-jain/portfolio",
-      demo: "#"
+      demo: "https://portfolio-six-weld-77.vercel.app/"
     },
     {
       title: "IMD Gridded Climate Dashboard",
