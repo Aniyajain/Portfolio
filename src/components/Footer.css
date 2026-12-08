@@ -1,37 +1,73 @@
+
+/* ===== Footer Section ===== */
 .footer {
+  width: 100%;
   text-align: center;
-  padding: 2rem 1rem;
+  padding: 30px 20px;
   background: #0f172a;
   color: white;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: 18px;
+  border-top: 1px solid #334155;
 }
 
 .footer p {
   margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #cbd5e1;
 }
 
+.footer p strong {
+  color: #60a5fa;
+}
+
+/* ===== Social Icons ===== */
 .footer-icons {
   display: flex;
-  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
 }
 
 .footer-icons a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   color: white;
-  transition: transform 0.2s, color 0.2s;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.footer-icons svg {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s ease;
 }
 
 .footer-icons a:hover {
   color: #60a5fa;
-  transform: translateY(-3px);
+  transform: translateY(-4px);
 }
 
-/* Light Theme */
+.footer-icons a:hover svg {
+  transform: scale(1.12);
+}
+
+/* ===== Light Theme ===== */
 body[data-theme="light"] .footer {
-  background: #f8fafc;
+  background: #f1f5f9;
   color: #0f172a;
+  border-top: 1px solid #cbd5e1;
+}
+
+body[data-theme="light"] .footer p {
+  color: #334155;
+}
+
+body[data-theme="light"] .footer p strong {
+  color: #2563eb;
 }
 
 body[data-theme="light"] .footer-icons a {
@@ -42,3 +78,23 @@ body[data-theme="light"] .footer-icons a:hover {
   color: #2563eb;
 }
 
+/* ===== Mobile Responsive ===== */
+@media (max-width: 480px) {
+  .footer {
+    padding: 25px 15px;
+    gap: 15px;
+  }
+
+  .footer p {
+    font-size: 0.85rem;
+  }
+
+  .footer-icons {
+    gap: 20px;
+  }
+
+  .footer-icons svg {
+    width: 22px;
+    height: 22px;
+  }
+}

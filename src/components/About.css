@@ -1,5 +1,7 @@
+
+/* ===== About Section ===== */
 .about {
-  background-color: #1e293b; /* dark navy */
+  background-color: #1e293b;
   color: white;
   text-align: center;
   padding: 100px 20px;
@@ -7,27 +9,121 @@
 
 .about h2 {
   font-size: 2.5rem;
-  color: #60a5fa; /* light blue accent */
-  margin-bottom: 20px;
+  color: #60a5fa;
+  margin-bottom: 25px;
 }
 
-.about p {
+.about > p {
   font-size: 1.1rem;
-  max-width: 800px;
+  max-width: 850px;
   margin: 0 auto;
-  line-height: 1.7;
+  line-height: 1.8;
   color: #e2e8f0;
 }
 
+/* ===== About Information ===== */
+.about-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 900px;
+  margin: 40px auto 0;
+}
+
+.about-info p {
+  background-color: #334155;
+  padding: 18px 20px;
+  border-radius: 10px;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #e2e8f0;
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-info p:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+}
+
+.about-info strong {
+  color: #60a5fa;
+}
+
+.about-info a {
+  color: #93c5fd;
+  text-decoration: none;
+}
+
+.about-info a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Profile Image ===== */
 .about img {
   width: 180px;
   height: 180px;
+  object-fit: cover;
   border-radius: 50%;
-  margin-top: 30px;
+  margin: 35px auto 0;
   border: 3px solid #60a5fa;
   transition: transform 0.4s ease;
 }
 
 .about img:hover {
   transform: scale(1.05);
+}
+
+/* ===== Light Theme ===== */
+body[data-theme="light"] .about {
+  background-color: #e2e8f0;
+  color: #0f172a;
+}
+
+body[data-theme="light"] .about > p {
+  color: #334155;
+}
+
+body[data-theme="light"] .about-info p {
+  background-color: #f8fafc;
+  color: #334155;
+}
+
+body[data-theme="light"] .about-info strong {
+  color: #2563eb;
+}
+
+body[data-theme="light"] .about-info a {
+  color: #2563eb;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+  .about {
+    padding: 75px 20px;
+  }
+
+  .about h2 {
+    font-size: 2.1rem;
+  }
+
+  .about-info {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about {
+    padding: 60px 15px;
+  }
+
+  .about > p {
+    font-size: 1rem;
+  }
+
+  .about-info p {
+    font-size: 0.95rem;
+    padding: 15px;
+  }
 }

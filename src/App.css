@@ -1,3 +1,4 @@
+
 /* ===== Global Styles ===== */
 * {
   margin: 0;
@@ -5,41 +6,50 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
 body {
   font-family: 'Inter', sans-serif;
-  background-color: #0f172a; /* dark theme default */
-  color: white;               /* dark theme text */
+  background-color: #0f172a;
+  color: white;
   transition: background 0.3s, color 0.3s;
-  overflow-x: hidden;         /* prevent horizontal scroll */
+  overflow-x: hidden;
 }
 
 body[data-theme="light"] {
-  background-color: #f8fafc; /* light theme */
+  background-color: #f8fafc;
   color: #0f172a;
 }
 
 /* ===== Root Container ===== */
 #root {
-  width: 100%;       /* full width */
+  width: 100%;
   margin: 0 auto;
-  padding: 0;        /* remove extra padding */
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* ===== Main Container ===== */
+main {
+  width: 100%;
 }
 
 /* ===== Sections ===== */
 section {
-  width: 100%;             /* full width */
-  max-width: 1200px;       /* content width */
-  margin: 0 auto;          /* center horizontally */
-  padding: 5rem 2rem;      /* spacing around content */
-  color: inherit;          
-  background: inherit;     
+  width: 100%;
+  margin: 0 auto;
+  padding: 5rem 2rem;
+  color: inherit;
+  scroll-margin-top: 80px;
   transition: background 0.3s, color 0.3s;
-  scroll-margin-top: 80px; /* navbar offset for scrollIntoView */
 }
 
 /* ===== Links ===== */
 a {
-  color: #60a5fa;             /* default link color */
+  color: #60a5fa;
   text-decoration: none;
   transition: color 0.3s;
 }
@@ -50,6 +60,7 @@ body[data-theme="light"] a {
 
 /* ===== Buttons ===== */
 .btn {
+  display: inline-block;
   padding: 0.6rem 1.2rem;
   border-radius: 5px;
   font-weight: 500;
@@ -101,4 +112,15 @@ img {
   text-align: center;
 }
 
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+  section {
+    padding: 4rem 1.2rem;
+  }
+}
 
+@media (max-width: 480px) {
+  section {
+    padding: 3rem 1rem;
+  }
+}
